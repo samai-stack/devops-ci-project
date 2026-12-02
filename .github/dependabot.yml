@@ -24,3 +24,13 @@ updates:
       # поэтому переход на новую версию Python делаем вручную.
       - dependency-name: python
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: terraform
+    directory: /infra/terraform
+    schedule:
+      interval: weekly

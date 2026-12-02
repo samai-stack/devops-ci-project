@@ -1,0 +1,31 @@
+groups:
+  - name: taskmanager
+    rules:
+      - alert: AppDown
+        expr: up{job="taskmanager"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "TaskManager недоступен"
+          description: "Prometheus не может получить метрики приложения дольше 30 секунд."
+
+      - alert: HighErrorRate
+        expr: >
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+          / clamp_min(sum(rate(http_requests_total[5m])), 1e-9) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Более 5% ответов с ошибкой 5xx"
+
+      - alert: SlowResponses
+        expr: >
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "95% запросов обрабатываются дольше 0,5 с"

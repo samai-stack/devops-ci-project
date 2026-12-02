@@ -12,3 +12,10 @@ junit.xml
 .pytest_cache/
 .idea/
 .vscode/
+
+# Terraform: локальное состояние и кэш провайдеров (lock-файл коммитится)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log

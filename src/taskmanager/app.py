@@ -3,6 +3,7 @@
 from flask import Blueprint, Flask, current_app, jsonify, request
 
 from taskmanager import __version__
+from taskmanager.metrics import init_metrics
 from taskmanager.models import TaskManager, TaskNotFoundError, ValidationError
 
 api = Blueprint("api", __name__)
@@ -75,6 +76,7 @@ def create_app(manager: TaskManager = None) -> Flask:
     app = Flask(__name__)
     app.extensions["task_manager"] = manager or TaskManager()
     app.register_blueprint(api)
+    init_metrics(app)
     return app
 
 

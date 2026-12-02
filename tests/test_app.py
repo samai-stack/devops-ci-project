@@ -76,3 +76,22 @@ def test_stats(client):
     assert client.get("/stats").get_json() == {
         "total": 2, "done": 1, "pending": 1, "progress": 50.0,
     }
+
+
+def test_metrics_endpoint(client):
+    client.post("/tasks", json={"title": "A"})
+    client.post("/tasks/1/complete")
+    client.get("/tasks/999")
+    resp = client.get("/metrics")
+    assert resp.status_code == 200
+    body = resp.get_data(as_text=True)
+    assert 'http_requests_total{endpoint="/tasks",method="POST",status="201"}' in body
+    assert 'endpoint="/tasks/<int:task_id>",method="GET",status="404"' in body
+    assert 'taskmanager_tasks{state="done"} 1.0' in body
+    assert "http_request_duration_seconds_bucket" in body
+
+
+def test_unknown_url_is_counted_as_unmatched(client):
+    assert client.get("/no-such-page").status_code == 404
+    body = client.get("/metrics").get_data(as_text=True)
+    assert 'endpoint="unmatched",method="GET",status="404"' in body
