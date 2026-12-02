@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Учебный REST-сервис задач для CI-конвейера на GitHub Actions"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["flask>=3.1.3"]
+dependencies = ["flask>=3.1.3", "prometheus-client>=0.26.0"]
 
 [project.scripts]
 taskmanager = "taskmanager.app:main"

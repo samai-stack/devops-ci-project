@@ -12,3 +12,8 @@ dist
 build
 tests
 docs
+infra
+monitoring
+scripts
+docker-compose.yml
+.terraform
