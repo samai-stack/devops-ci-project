@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskmanager"
+version = "1.0.0"
+description = "Учебный REST-сервис задач для CI-конвейера на GitHub Actions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.0"]
+
+[project.scripts]
+taskmanager = "taskmanager.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["taskmanager"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
