@@ -20,4 +20,8 @@ USER appuser
 EXPOSE 5000
 HEALTHCHECK --interval=30s --timeout=3s \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"
-CMD ["taskmanager"]
+# Production-сервер gunicorn вместо встроенного сервера Flask.
+# Один воркер с потоками: задачи хранятся в памяти процесса,
+# несколько воркеров видели бы разные списки задач.
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", \
+     "--access-logfile", "-", "taskmanager.app:create_app()"]
