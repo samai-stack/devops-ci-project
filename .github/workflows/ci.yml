@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: requirements-dev.txt
 
       - name: Установка flake8
-        run: pip install flake8==7.3.0
+        run: pip install flake8==7.4.1
 
       - name: Запуск flake8
         run: flake8 src tests --statistics
