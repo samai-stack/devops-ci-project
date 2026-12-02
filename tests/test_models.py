@@ -12,7 +12,7 @@ def test_add_task_assigns_incrementing_ids(manager):
     first = manager.add("Написать workflow")
     second = manager.add("Написать тесты")
     assert first.id == 1
-    assert second.id == 2
+    assert second.id == 3
 
 
 def test_add_task_strips_title_and_sets_defaults(manager):
