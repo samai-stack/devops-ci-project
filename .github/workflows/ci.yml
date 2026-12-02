@@ -10,10 +10,12 @@ on:
     branches: [main, develop]
   workflow_dispatch: # ручной повторный запуск из вкладки Actions
 
-# Если в ветку пришёл новый коммит — старый незавершённый запуск отменяется
+# Если в ветку или PR пришёл новый коммит — старый незавершённый запуск отменяется.
+# Для PR группа по имени ветки PR, чтобы не пересекаться с запусками main.
+# Запуски main не прерываются: развёртывание не должно обрываться на середине.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
