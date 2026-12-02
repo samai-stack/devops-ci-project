@@ -1,5 +1,5 @@
 # ---------- Этап 1: сборка wheel-пакета ----------
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 WORKDIR /build
 RUN pip install --no-cache-dir build
 COPY pyproject.toml README.md ./
@@ -7,7 +7,7 @@ COPY src ./src
 RUN python -m build --wheel --outdir /dist
 
 # ---------- Этап 2: минимальный образ для запуска ----------
-FROM python:3.12-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="taskmanager" \
       org.opencontainers.image.description="TaskManager REST API (CI на GitHub Actions)"
 WORKDIR /app
